@@ -40,12 +40,13 @@
 }
 .comic-character {
   position: absolute;
-  left: 7.1%;
+  left: 11%;
   bottom: 3.2%;
   width: 48.5%;
   height: 62%;
   object-fit: contain;
   object-position: left bottom;
+  mask: url("/assets/nithin-comic-outline.svg") left bottom / contain no-repeat;
   filter: drop-shadow(0 .15cqw 0 #111);
 }
 .comic-skills { margin: 0; padding: 0; list-style: none; pointer-events: none; }

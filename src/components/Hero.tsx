@@ -100,7 +100,7 @@ export default function Hero() {
         <Doodles />
         <Lettering />
         <Lettering surname />
-        <img className="comic-character" src={asset('nithin-seated.webp')} alt="Illustrated Nithin sitting with his laptop and backpack" fetchPriority="high" />
+        <img className="comic-character" src={asset('nithin-comic.png')} alt="Illustrated Nithin wearing headphones and sitting beside his backpack" fetchPriority="high" />
         <ul className="comic-skills" aria-label="Design disciplines">
           {badges.map(({style,Icon,words}) => (
             <li className={`comic-badge badge-${style}`} key={style}>
