@@ -38,6 +38,13 @@
   height: 43%;
   color: var(--comic-blue);
 }
+.comic-laptop {
+  position: absolute;
+  left: 41%;
+  bottom: 4.6%;
+  width: 16%;
+  height: auto;
+}
 .comic-character {
   position: absolute;
   left: 11%;
@@ -80,6 +87,7 @@
   .comic-paper { aspect-ratio: 1 / 1.13; border-radius: 6cqw; }
   .given-name { left: 7.1%; top: 20%; width: 84%; height: 23%; }
   .surname { left: 15%; top: 39%; width: 80%; height: 27%; }
+  .comic-laptop { left: 53%; bottom: 2.2%; width: 24%; }
   .comic-character { left: 1%; bottom: 2%; width: 70%; height: 52%; }
   .comic-badge {
     gap: 1.6cqw; padding: 1.6cqw 2.4cqw;

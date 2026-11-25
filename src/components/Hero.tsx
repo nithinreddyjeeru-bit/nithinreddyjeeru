@@ -100,6 +100,21 @@ export default function Hero() {
         <Doodles />
         <Lettering />
         <Lettering surname />
+        <svg className="comic-laptop" viewBox="0 0 220 136" role="img" aria-label="Open laptop with a blue code symbol">
+          <defs>
+            <pattern id="laptop-grain" width="5" height="5" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="2" r=".55" fill="#a5a7ad" />
+            </pattern>
+          </defs>
+          <ellipse cx="104" cy="128" rx="98" ry="3" fill="#151515" />
+          <g stroke="#111" strokeWidth="3.5" strokeLinejoin="round">
+            <path d="m6 117 46-13 149 6-30 15-147 1q-13 0-18-9Z" fill="#dcdddf" />
+            <path d="m18 117 38-8 85 3-24 8Z" fill="#a4a7ab" strokeWidth="1.5" />
+            <path d="m54 117 28-102q1-5 7-5l118-5q7 0 5 7l-29 103q-1 5-8 6l-117 3q-7 0-4-7Z" fill="#f9f9f7" />
+            <path d="m60 118 27-101 119-6-28 104Z" fill="url(#laptop-grain)" stroke="#c6c6c4" strokeWidth="1" />
+          </g>
+          <path d="m125 56-11 9 9 8m18-24-11 31m18-25 9 8-12 10" fill="none" stroke="#143bfa" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
         <img className="comic-character" src={asset('nithin-comic.png')} alt="Illustrated Nithin wearing headphones and sitting beside his backpack" fetchPriority="high" />
         <ul className="comic-skills" aria-label="Design disciplines">
           {badges.map(({style,Icon,words}) => (
