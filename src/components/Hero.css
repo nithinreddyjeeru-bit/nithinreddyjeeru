@@ -1,0 +1,95 @@
+.comic-hero {
+  --comic-blue: #143bfa;
+  container-type: inline-size;
+  background: #050505;
+  padding: 1.3% 1.45% 1.4%;
+}
+.comic-paper {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1554 / 856;
+  border-radius: 3.45cqw;
+  background: #fff;
+}
+.comic-doodles, .comic-skills {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.comic-word {
+  position: absolute;
+  display: block;
+  overflow: visible;
+}
+.given-name {
+  left: 21.6%;
+  top: 20.5%;
+  width: 59.3%;
+  height: 36.5%;
+  color: #090909;
+}
+.surname {
+  left: 28.5%;
+  top: 47.8%;
+  width: 59.7%;
+  height: 43%;
+  color: var(--comic-blue);
+}
+.comic-character {
+  position: absolute;
+  left: 7.1%;
+  bottom: 3.2%;
+  width: 48.5%;
+  height: 62%;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 .15cqw 0 #111);
+}
+.comic-skills { margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.comic-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .85cqw;
+  padding: .85cqw 1.25cqw;
+  border: .3cqw solid #111;
+  border-radius: 1.15cqw .8cqw 1.1cqw .85cqw;
+  background: #fff;
+  box-shadow: .36cqw .55cqw 0 #1239f9;
+  font: 400 2.45cqw/.93 "Impact", "Arial Narrow", var(--heavy);
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  color: #080808;
+}
+.comic-badge > span > span { display: block; }
+.comic-badge svg { flex: none; width: 4.1cqw; height: 4.1cqw; }
+.badge-web { left: 4.4%; top: 18.5%; transform: rotate(-9deg); }
+.badge-product { right: 2.7%; top: 27.5%; transform: rotate(-10deg); }
+.badge-interface { left: 3.25%; top: 49%; transform: rotate(10deg); }
+.badge-interface svg { color: #143bfa; }
+.badge-branding { right: 2.2%; top: 63.7%; transform: rotate(-14deg); }
+.badge-branding svg { width: 3cqw; height: 3cqw; }
+
+@media (max-width: 600px) {
+  .comic-hero { padding: 2.4%; }
+  .comic-paper { aspect-ratio: 1 / 1.13; border-radius: 6cqw; }
+  .given-name { left: 7.1%; top: 20%; width: 84%; height: 23%; }
+  .surname { left: 15%; top: 39%; width: 80%; height: 27%; }
+  .comic-character { left: 1%; bottom: 2%; width: 70%; height: 52%; }
+  .comic-badge {
+    gap: 1.6cqw; padding: 1.6cqw 2.4cqw;
+    border-width: .55cqw; border-radius: 2.2cqw;
+    box-shadow: .75cqw 1.1cqw 0 #1239f9;
+    font-size: 4.15cqw;
+  }
+  .comic-badge svg { width: 6.25cqw; height: 6.25cqw; }
+  .badge-web { left: 6%; top: 8.4%; }
+  .badge-product { right: 4%; top: 7.2%; transform: rotate(6deg); }
+  .badge-interface { left: auto; right: 5%; top: 67%; transform: rotate(-6deg); }
+  .badge-branding { right: 3.5%; top: 81.5%; transform: rotate(-11deg); }
+}
+
