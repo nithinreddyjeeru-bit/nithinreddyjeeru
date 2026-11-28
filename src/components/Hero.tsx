@@ -115,7 +115,7 @@ export default function Hero() {
           </g>
           <path d="m125 56-11 9 9 8m18-24-11 31m18-25 9 8-12 10" fill="none" stroke="#143bfa" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <img className="comic-character" src={asset('nithin-comic.png')} alt="Illustrated Nithin wearing headphones and sitting beside his backpack" fetchPriority="high" />
+        <img className="comic-character" src={asset('nithin-comic-transparent.png')} alt="Illustrated Nithin wearing headphones and sitting beside his backpack" fetchPriority="high" />
         <ul className="comic-skills" aria-label="Design disciplines">
           {badges.map(({style,Icon,words}) => (
             <li className={`comic-badge badge-${style}`} key={style}>
