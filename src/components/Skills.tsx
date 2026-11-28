@@ -1,8 +1,8 @@
-import { Box, Code2, PenTool } from 'lucide-react'
+import { Box, Sparkles, PenTool } from 'lucide-react'
 import { skills } from '../data'
 import { Reveal, SectionLabel } from './ui'
 
-const icons = { pen: PenTool, code: Code2, box: Box }
+const icons = { pen: PenTool, sparkles: Sparkles, box: Box }
 
 export default function Skills() {
   return (

@@ -1,3 +1,5 @@
+import Flow, { FlowRibbon } from './components/Flow'
+import './components/Remaining.css'
 import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -7,7 +9,6 @@ import CaseStudy from './components/CaseStudy'
 import Playground from './components/Playground'
 import Process from './components/Process'
 import Skills from './components/Skills'
-import Experience from './components/Experience'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ProjectPage from './components/ProjectPage'
@@ -32,7 +33,7 @@ export default function App() {
 
   return (
     <>
-      <Navbar />
+      <Navbar motionControl={<Flow route={hash} />} />
       {slug ? (
         <ProjectPage slug={slug} />
       ) : (
@@ -41,10 +42,10 @@ export default function App() {
           <About />
           <FeaturedProjects />
           <CaseStudy />
+          <FlowRibbon />
           <Playground />
           <Process />
           <Skills />
-          <Experience />
           <Contact />
         </main>
       )}

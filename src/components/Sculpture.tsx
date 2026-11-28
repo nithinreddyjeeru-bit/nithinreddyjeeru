@@ -43,7 +43,7 @@ export default function Sculpture({study,playing,reset}:{study:number;playing:bo
    const resize=()=>{const w=el.clientWidth,h=el.clientHeight;if(w&&h){renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}}
    const observer=new ResizeObserver(resize);observer.observe(el);resize()
    let frame=0,last=0,inView=false,pointer:number|null=null,x=0,y=0
-   const draw=(t:number)=>{const delta=Math.min((t-last)/1000,.05);last=t;if(motion.current&&pointer===null)obj.rotation.y+=delta*.3;renderer.render(scene,camera);frame=requestAnimationFrame(draw)}
+   const draw=(t:number)=>{const delta=Math.min((t-last)/1000,.05);last=t;if(motion.current&&document.documentElement.dataset.motion!=='off'&&pointer===null)obj.rotation.y+=delta*.3;renderer.render(scene,camera);frame=requestAnimationFrame(draw)}
    const visible=new IntersectionObserver(([entry])=>{if(entry.isIntersecting===inView)return;inView=entry.isIntersecting;if(inView)frame=requestAnimationFrame(draw);else cancelAnimationFrame(frame)});visible.observe(el)
    const start=(e:PointerEvent)=>{pointer=e.pointerId;x=e.clientX;y=e.clientY;el.setPointerCapture(pointer)}
    const move=(e:PointerEvent)=>{if(pointer!==e.pointerId)return;obj.rotation.y+=(e.clientX-x)*.012;obj.rotation.x+=(e.clientY-y)*.012;x=e.clientX;y=e.clientY}

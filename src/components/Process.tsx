@@ -1,33 +1,50 @@
-import { process } from '../data'
-import { Reveal, SectionLabel, Squiggle } from './ui'
+import { useEffect, useRef, useState } from 'react'
+import { asset, process } from '../data'
+import { SectionLabel } from './ui'
 
-const rot = [-2.5, 1.5, -1, 2, -2, 1.2]
+const frames = ['Project brief', 'Reference board', 'Layout sketch', 'Visual design', 'Responsive preview', 'Finished website']
+
+function DrawingBoard({ step }: { step: number }) {
+  return <figure className="drawing-board">
+    <figcaption><span>{frames[step]}</span><span>{process[step].n} / 06</span></figcaption>
+    <div key={step} className={`drawing-stage drawing-${step}`} aria-hidden="true">
+      {step < 2 ? <div className="brief-sheet">
+        <strong>Charmila<br/>Computers</strong>
+        {step === 0 ? <p>Computer sales<br/>Service &amp; repairs<br/>Custom PC builds</p> : <div className="reference-pair"><img src={asset('charmila.webp')} alt=""/><img src={asset('charmila-featured.png')} alt=""/></div>}
+      </div> : step < 4 ? <div className="wire-sheet">
+        <i/><div><strong>{step === 3 ? 'Custom PC builds' : ''}</strong><span/></div><footer><b/><b/><b/></footer>
+      </div> : <div className="proof-screen"><img src={asset('charmila-featured.png')} alt=""/>{step === 4 && <div className="proof-phone"><img src={asset('charmila-featured.png')} alt=""/></div>}</div>}
+    </div>
+  </figure>
+}
 
 export default function Process() {
-  return (
-    <section id="process" className="relative overflow-hidden border-t border-line bg-soft py-24 md:py-32">
-      <div className="grid-flat opacity-60" />
-      <div className="wrap relative">
-        <Reveal><SectionLabel n="05">MY PROCESS</SectionLabel></Reveal>
-        <div className="mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <Reveal delay={0.08}><h2 className="display text-[clamp(38px,6vw,68px)]">From Idea to <br /><span className="hl">Impact.</span></h2></Reveal>
-          <Reveal delay={0.12}><p className="max-w-[300px] text-sm leading-relaxed text-ink/70">A simple, iterative process I follow to turn ideas into meaningful digital products.</p></Reveal>
-        </div>
-
-        <div className="relative mt-16 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 md:grid-cols-3 md:px-6">
-          <Squiggle className="absolute -left-2 top-4 hidden -rotate-12 md:block" />
-          {process.map((s, i) => (
-            <Reveal key={s.n} delay={i * 0.07} y={40}>
-              <article className="note mx-auto min-h-[170px] max-w-[300px]" style={{ transform: `rotate(${rot[i]}deg)` }}>
-                <div className="tape left-1/2 -top-3 -translate-x-1/2" style={{ transform: `translateX(-50%) rotate(${-rot[i] * 3}deg)` }} />
-                <span className="font-display text-2xl font-bold">{s.n}</span>
-                <h3 className="font-display mt-2 text-xl font-bold">{s.t}</h3>
-                <p className="font-hand mt-1 text-[22px] leading-[1.1] text-ink/80">{s.d}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
+  const [step, setStep] = useState(0)
+  const list = useRef<HTMLOListElement>(null)
+  useEffect(() => {
+    const rows = Array.from(list.current?.children ?? [])
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const middle = window.innerHeight * .59
+      const bounds = list.current?.getBoundingClientRect()
+      if (!bounds || bounds.top > middle || bounds.bottom < middle) return
+      const index = rows.findIndex(row => row.getBoundingClientRect().bottom > middle)
+      if (index >= 0) setStep(index)
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    window.addEventListener('scroll', schedule, { passive: true })
+    update()
+    return () => { window.removeEventListener('scroll', schedule); cancelAnimationFrame(frame) }
+  }, [])
+  return <section id="process" className="workbench"><div className="wrap">
+    <SectionLabel n="05">My process</SectionLabel>
+    <h2 className="section-title">From idea to <em>impact.</em></h2>
+    <div className="process-spread"><DrawingBoard step={step}/>
+      <ol ref={list} className="process-script">{process.map((item, index) =>
+        <li key={item.n}><button type="button" aria-pressed={index === step} onClick={() => setStep(index)}>
+          <small>{item.n}</small><span><strong>{item.t}</strong><span>{item.d}</span></span>
+        </button></li>)}</ol>
+    </div>
+  </div></section>
 }

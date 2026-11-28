@@ -125,6 +125,13 @@ export default function Hero() {
           ))}
         </ul>
       </div>
+      <div className="hero-caption">
+        <p>Web designer <span aria-hidden="true">/</span> Creative developer</p>
+        <nav aria-label="Explore the portfolio">
+          <a href="#work" className="hero-work-link">See my projects</a>
+          <a href="#about" className="hero-about-link">Meet Nithin</a>
+        </nav>
+      </div>
     </section>
   )
 }
