@@ -1,5 +1,5 @@
 export const links = ['Work', 'About', 'Playground', 'Contact']
-export const SITE = { name: 'Nithin Reddy', email: 'hello@nithinreddy.dev' }
+export const SITE = { name: 'Nithin Reddy', email: 'nithinreddyjeeru@gmail.com', phone: '7416777852' }
 export const asset = (name: string) => `/assets/${name}`
 
 export const projects = [

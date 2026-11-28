@@ -1,4 +1,5 @@
 /* Scoped to the sections following the protected project showcase. */
+#contact .contact-email{margin:12px 0 0;font-size:.9rem;overflow-wrap:anywhere;color:#454852}
 :is(#playground,#process,#skills,#experience,#contact){border-top:8px solid #111;background:#fff;color:#111;padding-block:clamp(56px,7vw,100px)}
 :is(#playground,#process,#skills,#experience,#contact) .section-label{display:inline-flex;border:2px solid #111;border-radius:4px;padding:9px 15px;background:white;box-shadow:4px 5px #154bff;transform:rotate(-3deg);font-size:14px;font-weight:800}
 :is(#playground,#process,#skills,#experience) :is(.section-title,.display){text-transform:uppercase;letter-spacing:-.065em;margin-top:30px}
