@@ -36,4 +36,4 @@ html[data-motion=off] .drawing-stage *{animation:none!important}
 main .case-panel{animation:none}html[data-motion=on] .case-main>img{animation:ink-proof .55s ease-out}
 main.detail{background:#fafaf9;color:#111}
 main #skills{background:#fffae7}main #contact{background:#121212}#contact .contact-panel{background:radial-gradient(#1112 1px,transparent 1px) 0 0/9px 9px,#fff;color:#111}.comic-footer .wordmark{font-size:clamp(42px,7vw,112px)}
-@media(max-width:720px){.process-spread{display:block}.drawing-board{top:64px;z-index:2}.drawing-stage{aspect-ratio:2.25}.drawing-board figcaption{padding:9px 14px}.brief-sheet,.wire-sheet,.proof-screen{width:52%}.brief-sheet{padding:3%}.process-script{margin-top:22px}.process-script button{padding:13px 10px}}
+@media(max-width:720px){.process-spread{display:block}.drawing-board{position:relative;top:auto;z-index:auto}.drawing-stage{aspect-ratio:2.25}.drawing-board figcaption{padding:9px 14px}.brief-sheet,.wire-sheet,.proof-screen{width:52%}.brief-sheet{padding:3%}.process-script{margin-top:22px}.process-script button{padding:13px 10px}}
